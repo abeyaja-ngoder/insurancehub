@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d5c4a">
+  <meta name="description" content="InsuranceHub — track your insurance policies, calculate deductibles and coverage, and learn insurance basics in one private tool.">
+  <title data-i18n="meta.title">InsuranceHub — Insurance Policy Tracker &amp; Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4730355085520988"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip-link" href="#top" data-i18n="a11y.skipToContent">Skip to main content</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#top" data-i18n-aria-label="nav.home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26" role="img">
+            <path d="M16 3 L28 8 V16 C28 23 22.5 28 16 30 C9.5 28 4 23 4 16 V8 Z" stroke="#ffffff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M11 16 L15 20 L21 12" stroke="#ffffff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">Insurance<span>Hub</span></span>
+      </a>
+      <nav class="side-nav" aria-label="Main">
+        <button class="nav-tab is-active" id="nav-policies" type="button" data-tab="policies" aria-selected="true" data-i18n="nav.policies">Policies</button>
+        <button class="nav-tab" id="nav-calculator" type="button" data-tab="calculator" aria-selected="false" data-i18n="nav.calculator">Calculator</button>
+        <button class="nav-tab" id="nav-guides" type="button" data-tab="guides" aria-selected="false" data-i18n="nav.guides">Guides</button>
+        <button class="nav-tab" id="nav-tools" type="button" data-tab="tools" aria-selected="false" data-i18n="nav.tools">Tools</button>
+        <button class="nav-tab" id="nav-about" type="button" data-tab="about" aria-selected="false" data-i18n="nav.about">About</button>
+      </nav>
+      <div class="side-footer">
+        <button class="side-link" id="footerAboutButton" type="button" data-i18n="footer.about">About</button>
+        <button class="side-link" id="footerContactButton" type="button" data-i18n="footer.contact">Contact</button>
+        <button class="side-link" id="footerPrivacyButton" type="button" data-i18n="footer.privacy">Privacy Policy</button>
+        <button class="side-link" id="footerTermsButton" type="button" data-i18n="footer.terms">Terms of Use</button>
+        <p class="side-disclaimer" data-i18n="footer.disclaimer">Not insurance advice. Policies are entered manually and may be delayed.</p>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="mobile-header">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <span class="mobile-brand">Insurance<span>Hub</span></span>
+      </header>
+
+      <main id="top">
+        <section class="hero" aria-labelledby="heroTitle">
+          <div class="hero-text-wrap">
+            <p class="eyebrow" data-i18n="hero.eyebrow">INSURANCE TRACKER</p>
+            <h1 id="heroTitle" data-i18n="hero.title">Track your policies. Know your coverage.</h1>
+            <p class="hero-text" data-i18n="hero.text">InsuranceHub is a private, no-signup tool that helps you track your insurance policies, calculate deductibles and coverage, and learn insurance basics — all in one place.</p>
+            <div class="hero-actions">
+              <button class="primary-button" id="heroTrackButton" type="button" data-i18n="hero.track">Track my policies</button>
+              <button class="ghost-button" id="heroGuidesButton" type="button" data-i18n="hero.learn">Read guides</button>
+            </div>
+          </div>
+          <dl class="hero-stats">
+            <div><dt data-i18n="hero.stat1Label">Policies</dt><dd id="heroStatPolicies">0</dd></div>
+            <div><dt data-i18n="hero.stat2Label">Monthly premium</dt><dd id="heroStatPremium">$0.00</dd></div>
+            <div><dt data-i18n="hero.stat3Label">Guides</dt><dd id="heroStatGuides">0</dd></div>
+          </dl>
+        </section>
+
+        <div class="ad-slot" id="adSlot" hidden>
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-format="autorelaxed"
+               data-ad-client="ca-pub-4730355085520988"
+               data-ad-slot="5865898631"></ins>
+          <script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+
+        <section id="tab-policies" class="tab-panel" role="tabpanel" aria-labelledby="nav-policies">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow" data-i18n="policies.eyebrow">YOUR COVERAGE</p>
+              <h2 data-i18n="policies.title">Policies</h2>
+            </div>
+            <div class="panel-actions">
+              <button id="policiesExportCsv" class="ghost-button" type="button" data-i18n="policies.exportCsv">Export CSV</button>
+              <button id="policiesExportJson" class="ghost-button" type="button" data-i18n="policies.exportJson">Export JSON</button>
+              <button id="policiesImportButton" class="ghost-button" type="button" data-i18n="policies.import">Import</button>
+              <input id="policiesImportInput" type="file" accept="application/json,.json" hidden>
+              <button id="policiesAddButton" class="primary-button" type="button" data-i18n="policies.add">Add policy</button>
+            </div>
+          </div>
+
+          <div class="summary-grid">
+            <div class="summary-card">
+              <p class="summary-label" data-i18n="policies.totalPremium">Monthly premium</p>
+              <p class="summary-value" id="policiesTotalPremium">$0.00</p>
+            </div>
+            <div class="summary-card">
+              <p class="summary-label" data-i18n="policies.totalCoverage">Total coverage</p>
+              <p class="summary-value" id="policiesTotalCoverage">$0.00</p>
+            </div>
+            <div class="summary-card">
+              <p class="summary-label" data-i18n="policies.count">Policies</p>
+              <p class="summary-value" id="policiesCount">0</p>
+            </div>
+            <div class="summary-card">
+              <p class="summary-label" data-i18n="policies.upcoming">Due in 30 days</p>
+              <p class="summary-value" id="policiesUpcoming">0</p>
+            </div>
+          </div>
+
+          <form id="policiesForm" class="form-panel" hidden novalidate>
+            <h3 id="policiesFormTitle">Add a policy</h3>
+            <div class="form-grid">
+              <label><span data-i18n="policies.name">Name</span><input id="policiesName" type="text" autocomplete="off" data-i18n-placeholder="policies.namePlaceholder" placeholder="Health — Blue Cross"></label>
+              <label><span data-i18n="policies.typeLabel">Type</span>
+                <select id="policiesType" class="form-select" aria-label="Policy type">
+                  <option value="health" data-i18n="policies.type.health">Health</option>
+                  <option value="auto" data-i18n="policies.type.auto">Auto</option>
+                  <option value="home" data-i18n="policies.type.home">Home</option>
+                  <option value="renters" data-i18n="policies.type.renters">Renters</option>
+                  <option value="life" data-i18n="policies.type.life">Life</option>
+                  <option value="disability" data-i18n="policies.type.disability">Disability</option>
+                  <option value="long-term-care" data-i18n="policies.type.long-term-care">Long-term care</option>
+                  <option value="other" data-i18n="policies.type.other">Other</option>
+                </select>
+              </label>
+              <label><span data-i18n="policies.provider">Provider</span><input id="policiesProvider" type="text" autocomplete="off" data-i18n-placeholder="policies.providerPlaceholder" placeholder="Blue Cross"></label>
+              <label><span data-i18n="policies.premium">Monthly premium (USD)</span><input id="policiesPremium" type="number" min="0" step="any" inputmode="decimal" data-i18n-placeholder="policies.premiumPlaceholder" placeholder="420"></label>
+              <label><span data-i18n="policies.deductible">Deductible (USD)</span><input id="policiesDeductible" type="number" min="0" step="any" inputmode="decimal" data-i18n-placeholder="policies.deductiblePlaceholder" placeholder="1500"></label>
+              <label><span data-i18n="policies.coverage">Coverage (USD)</span><input id="policiesCoverage" type="number" min="0" step="any" inputmode="decimal" data-i18n-placeholder="policies.coveragePlaceholder" placeholder="500000"></label>
+              <label><span data-i18n="policies.renewal">Renewal date</span><input id="policiesRenewal" type="date"></label>
+              <label class="span-2"><span data-i18n="policies.notes">Notes</span><textarea id="policiesNotes" rows="2" data-i18n-placeholder="policies.notesPlaceholder" placeholder="Optional notes"></textarea></label>
+            </div>
+            <p class="form-error" id="policiesError" role="alert" hidden></p>
+            <div class="form-actions">
+              <button class="primary-button" type="submit" id="policiesSaveButton" data-i18n="policies.save">Save policy</button>
+              <button class="ghost-button" type="button" id="policiesCancelButton" data-i18n="form.cancel">Cancel</button>
+            </div>
+          </form>
+
+          <p class="status-line" id="policiesStatus" role="status" aria-live="polite" hidden></p>
+
+          <ul class="holdings-list" id="policiesList"></ul>
+
+          <div class="empty-state" id="policiesEmpty" hidden>
+            <p class="empty-title" data-i18n="policies.emptyTitle">No policies yet</p>
+            <p class="empty-text" data-i18n="policies.emptyText">Add your first policy to track premium, coverage, and renewal dates.</p>
+          </div>
+        </section>
+
+        <section id="tab-calculator" class="tab-panel" role="tabpanel" aria-labelledby="nav-calculator" hidden>
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow" data-i18n="calc.eyebrow">COVERAGE</p>
+              <h2 data-i18n="calc.title">Deductible &amp; coverage calculator</h2>
+            </div>
+          </div>
+          <div class="calc-layout">
+            <form id="calcForm" class="calc-form" novalidate>
+              <label><span data-i18n="calc.premium">Monthly premium (USD)</span><input id="calcPremium" type="number" min="0" step="any" inputmode="decimal" value="400"></label>
+              <label><span data-i18n="calc.deductible">Deductible (USD)</span><input id="calcDeductible" type="number" min="0" step="any" inputmode="decimal" value="1500"></label>
+              <label><span data-i18n="calc.annualUsage">Expected annual usage (USD)</span><input id="calcAnnualUsage" type="number" min="0" step="any" inputmode="decimal" value="3000"></label>
+              <label><span data-i18n="calc.coinsurance">Coinsurance (%)</span><input id="calcCoinsurance" type="number" min="0" max="100" step="any" inputmode="decimal" value="20"></label>
+            </form>
+            <div class="calc-results" aria-live="polite">
+              <p class="calc-label" data-i18n="calc.annualPremium">Annual premium</p>
+              <p class="calc-value" id="calcAnnualPremium">$0</p>
+              <dl class="calc-grid">
+                <div><dt data-i18n="calc.outOfPocket">Out-of-pocket</dt><dd id="calcOutOfPocket">$0</dd></div>
+                <div><dt data-i18n="calc.totalCost">Total annual cost</dt><dd id="calcTotalCost">$0</dd></div>
+                <div><dt data-i18n="calc.coverageShare">Insurance pays</dt><dd id="calcCoverageShare">$0</dd></div>
+              </dl>
+              <p class="calc-note" data-i18n="calc.note">Estimate only — not insurance advice. Always consult a licensed professional.</p>
+            </div>
+          </div>
+          <div class="calc-compare">
+            <p class="calc-compare-title" data-i18n="calc.compareTitle">Compare deductible scenarios</p>
+            <div class="calc-compare-grid" id="calcCompareGrid"></div>
+            <p class="calc-compare-note" data-i18n="calc.compareNote">Out-of-pocket cost at different deductible levels, holding premium constant. Real premiums vary by deductible — consult a licensed professional.</p>
+          </div>
+        </section>
+
+        <section id="tab-tools" class="tab-panel" role="tabpanel" aria-labelledby="nav-tools" hidden>
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow" data-i18n="tools.eyebrow">TOOLS</p>
+              <h2 data-i18n="tools.title">Insurance tools</h2>
+            </div>
+          </div>
+
+          <div class="tools-grid">
+            <article class="tool-card">
+              <h3 data-i18n="tools.needsTitle">Life insurance needs</h3>
+              <p class="tool-desc" data-i18n="tools.needsDesc">Estimate how much life insurance you need based on income, years of coverage, debts, and dependents.</p>
+              <div class="needs-form">
+                <label><span data-i18n="tools.income">Annual income (USD)</span><input id="needsIncome" type="number" min="0" step="any" inputmode="decimal" value="60000"></label>
+                <label><span data-i18n="tools.years">Years of coverage</span><input id="needsYears" type="number" min="0" step="any" inputmode="decimal" value="20"></label>
+                <label><span data-i18n="tools.debts">Outstanding debts (USD)</span><input id="needsDebts" type="number" min="0" step="any" inputmode="decimal" value="20000"></label>
+                <label><span data-i18n="tools.dependents">Dependents</span><input id="needsDependents" type="number" min="0" step="1" inputmode="numeric" value="2"></label>
+                <label><span data-i18n="tools.existing">Existing coverage (USD)</span><input id="needsExisting" type="number" min="0" step="any" inputmode="decimal" value="500000"></label>
+              </div>
+              <div class="needs-results" aria-live="polite">
+                <div class="needs-result-row"><span data-i18n="tools.incomeReplacement">Income replacement</span><strong id="needsIncomeReplacement">$0</strong></div>
+                <div class="needs-result-row"><span data-i18n="tools.dependentCost">Dependent cost</span><strong id="needsDependentCost">$0</strong></div>
+                <div class="needs-result-row"><span data-i18n="tools.recommended">Recommended coverage</span><strong id="needsRecommended">$0</strong></div>
+                <div class="needs-result-row is-gap"><span data-i18n="tools.gap">Coverage gap</span><strong id="needsGap">$0</strong></div>
+                <p class="needs-status" id="needsStatus"></p>
+              </div>
+            </article>
+
+            <article class="tool-card">
+              <h3 data-i18n="tools.calendarTitle">Renewal calendar</h3>
+              <p class="tool-desc" data-i18n="tools.calendarDesc">Policies renewing in the next 90 days, sorted by date.</p>
+              <ul class="renewal-list" id="renewalList"></ul>
+              <p class="renewal-empty" id="renewalEmpty" data-i18n="tools.calendarEmpty" hidden>No renewals in the next 90 days.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="tab-guides" class="tab-panel" role="tabpanel" aria-labelledby="nav-guides" hidden>
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow" data-i18n="guides.eyebrow">LEARN</p>
+              <h2 data-i18n="guides.title">Insurance guides</h2>
+            </div>
+          </div>
+          <p class="guides-intro" data-i18n="guides.intro">Short, practical explainers on insurance — written in plain language.</p>
+          <div class="guides-search">
+            <label class="guides-search-label" for="guidesSearchInput" data-i18n="guides.searchLabel">Search guides</label>
+            <input id="guidesSearchInput" class="guides-search-input" type="search" data-i18n-placeholder="guides.searchPlaceholder" placeholder="Search guides..." autocomplete="off">
+          </div>
+          <div class="guides-grid" id="guidesGrid"></div>
+          <p class="guides-empty" id="guidesEmpty" data-i18n="guides.noResults" hidden>No guides match your search.</p>
+        </section>
+
+        <section id="tab-guide-detail" class="tab-panel" role="tabpanel" aria-labelledby="guideDetailTitle" hidden>
+          <nav class="guide-breadcrumb" aria-label="Breadcrumb">
+            <button class="guide-breadcrumb-link" id="breadcrumbGuides" type="button" data-i18n="guides.title">Insurance guides</button>
+            <span class="guide-breadcrumb-sep" aria-hidden="true">/</span>
+            <span class="guide-breadcrumb-current" id="breadcrumbCurrent"></span>
+          </nav>
+          <button class="ghost-button guide-back" id="guideBackButton" type="button" data-i18n="guides.back">Back to guides</button>
+          <article class="guide-article">
+            <p class="guide-meta" id="guideMeta"></p>
+            <h1 id="guideDetailTitle"></h1>
+            <p class="guide-lede" id="guideLede"></p>
+            <div class="guide-stats" id="guideStats"></div>
+            <div id="guideBody"></div>
+          </article>
+        </section>
+
+        <section id="tab-about" class="tab-panel" role="tabpanel" aria-labelledby="aboutTitle" hidden>
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow" data-i18n="about.eyebrow">ABOUT</p>
+              <h2 id="aboutTitle" data-i18n="about.title">About InsuranceHub</h2>
+            </div>
+          </div>
+          <article class="guide-article">
+            <h3 data-i18n="about.whatHeading">What is InsuranceHub?</h3>
+            <p data-i18n="about.whatBody">InsuranceHub is a private, no-signup tool that helps you track your insurance policies, calculate deductibles and coverage, and learn insurance basics — all in one place.</p>
+            <h3 data-i18n="about.whyHeading">Why it exists</h3>
+            <p data-i18n="about.whyBody">Most insurance tools are either too complex for beginners or too shallow for serious users. InsuranceHub sits in the middle: simple enough to use in three seconds, deep enough to track a real policy portfolio.</p>
+            <h3 data-i18n="about.featuresHeading">What you can do</h3>
+            <p data-i18n="about.featuresBody">Track your policies, calculate deductibles and coverage, and read plain-language insurance guides. Everything is stored privately in your browser — no account, no tracking, no data sharing.</p>
+            <h3 data-i18n="about.privacyHeading">Privacy by design</h3>
+            <p data-i18n="about.privacyBody">InsuranceHub is built with privacy as a default, not a feature. There is no account, no login, no email, no analytics, and no tracking. Your policies and calculator settings are stored locally in your browser using the platform's storage API. Nothing is sent to a server.</p>
+            <h3 data-i18n="about.disclaimerHeading">Not insurance advice</h3>
+            <p data-i18n="about.disclaimerBody">InsuranceHub is a tool for tracking and education. It is not an insurance broker, agent, or advisor. Nothing on this site is insurance, financial, legal, or tax advice. Always consult a licensed professional before making insurance decisions.</p>
+            <h3 data-i18n="about.contactHeading">Contact</h3>
+            <p><span data-i18n="about.contactBody">Questions, feedback, or corrections? Email us at</span> <a href="mailto:insurancehub@gmail.com">insurancehub@gmail.com</a>.</p>
+          </article>
+        </section>
+
+        <section id="tab-contact" class="tab-panel" role="tabpanel" aria-labelledby="contactTitle" hidden>
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow" data-i18n="contact.eyebrow">CONTACT</p>
+              <h2 id="contactTitle" data-i18n="contact.title">Contact us</h2>
+            </div>
+          </div>
+          <article class="guide-article">
+            <p data-i18n="contact.intro">Questions, feedback, or corrections? Send us a message — we read every one.</p>
+            <form id="contactForm" class="form-panel" novalidate>
+              <div class="form-grid">
+                <label><span data-i18n="contact.name">Name</span><input id="contactName" type="text" autocomplete="name" data-i18n-placeholder="contact.namePlaceholder" placeholder="Your name"></label>
+                <label><span data-i18n="contact.email">Email</span><input id="contactEmail" type="email" autocomplete="email" data-i18n-placeholder="contact.emailPlaceholder" placeholder="you@example.com"></label>
+                <label class="span-2"><span data-i18n="contact.message">Message</span><textarea id="contactMessage" rows="5" data-i18n-placeholder="contact.messagePlaceholder" placeholder="How can we help?"></textarea></label>
+              </div>
+              <p class="form-error" id="contactError" role="alert" hidden></p>
+              <p class="status-line" id="contactStatus" role="status" aria-live="polite" hidden></p>
+              <div class="form-actions">
+                <button class="primary-button" type="submit" data-i18n="contact.send">Send message</button>
+              </div>
+            </form>
+            <h3 data-i18n="contact.directHeading">Or email us directly</h3>
+            <p><a href="mailto:insurancehub@gmail.com">insurancehub@gmail.com</a></p>
+          </article>
+        </section>
+
+        <section id="tab-privacy" class="tab-panel" role="tabpanel" aria-labelledby="privacyTitle" hidden>
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow" data-i18n="privacy.eyebrow">LEGAL</p>
+              <h2 id="privacyTitle" data-i18n="privacy.title">Privacy Policy</h2>
+            </div>
+          </div>
+          <article class="guide-article">
+            <h3 data-i18n="privacy.whatHeading">What we collect</h3>
+            <p data-i18n="privacy.whatBody">InsuranceHub stores your policies and calculator settings locally in your browser using the platform's storage API. We do not collect personal information, we do not use cookies, and we do not track you across the web.</p>
+            <h3 data-i18n="privacy.storageHeading">Local storage</h3>
+            <p data-i18n="privacy.storageBody">Your policies and calculator settings are stored locally in your browser using the platform's storage API. This data never leaves your device. You can clear it at any time by clearing your browser storage. We do not have access to this data.</p>
+            <h3 data-i18n="privacy.adsHeading">Advertising</h3>
+            <p data-i18n="privacy.adsBody">This site may display ads through Google AdSense. Google may use cookies and similar technologies to serve ads based on your prior visits to this site or other sites on the internet. You can opt out of personalized ads by visiting Google's Ad Settings.</p>
+            <h3 data-i18n="privacy.cookiesHeading">Cookies</h3>
+            <p data-i18n="privacy.cookiesBody">InsuranceHub does not set cookies. Google AdSense may set cookies on your device to serve ads. You can opt out of personalized ads by visiting Google's Ad Settings.</p>
+            <h3 data-i18n="privacy.contactHeading">Contact</h3>
+            <p><span data-i18n="privacy.contactBody">Questions about this policy? Email us at</span> <a href="mailto:insurancehub@gmail.com">insurancehub@gmail.com</a>.</p>
+          </article>
+        </section>
+
+        <section id="tab-terms" class="tab-panel" role="tabpanel" aria-labelledby="termsTitle" hidden>
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow" data-i18n="terms.eyebrow">LEGAL</p>
+              <h2 id="termsTitle" data-i18n="terms.title">Terms of Use</h2>
+            </div>
+          </div>
+          <article class="guide-article">
+            <h3 data-i18n="terms.notAdviceHeading">Not insurance advice</h3>
+            <p data-i18n="terms.notAdviceBody">InsuranceHub is a tool for tracking and education. It is not an insurance broker, agent, or advisor. Nothing on this site is insurance, financial, legal, or tax advice. Always consult a licensed professional before making insurance decisions.</p>
+            <h3 data-i18n="terms.liabilityHeading">Liability</h3>
+            <p data-i18n="terms.liabilityBody">InsuranceHub is provided "as is" without warranty of any kind. We are not liable for losses, damages, or consequences arising from use of this tool.</p>
+            <h3 data-i18n="terms.dataHeading">Data</h3>
+            <p data-i18n="terms.dataBody">Your data is stored locally in your browser. We do not have access to your policies, calculator settings, or any other personal data. You are responsible for backing up your data.</p>
+            <h3 data-i18n="terms.changesHeading">Changes</h3>
+            <p data-i18n="terms.changesBody">These terms may be updated at any time. The latest version is always available on this page. Continued use of InsuranceHub means you accept the current terms.</p>
+            <h3 data-i18n="terms.contactHeading">Contact</h3>
+            <p><span data-i18n="terms.contactBody">Questions about these terms? Email us at</span> <a href="mailto:insurancehub@gmail.com">insurancehub@gmail.com</a>.</p>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
