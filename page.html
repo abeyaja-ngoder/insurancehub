@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Insurance Tutor: About, Contact, Privacy and Terms</title>
+  <meta name="description" content="About, contact, privacy, terms, and disclaimer for Insurance Tutor.">
+  <meta name="google-adsense-account" content="ca-pub-4730355085520988">
+  <link rel="stylesheet" href="styles.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4730355085520988" crossorigin="anonymous"></script>
+</head>
+<body data-page="static">
+  <a class="skip-link" href="#main" data-i18n="skip_link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" data-i18n="brand">Insurance Tutor</a>
+      <nav class="site-nav" aria-label="Main navigation" data-i18n-aria-label="nav_main_label">
+        <a href="index.html#articles" data-i18n="nav_articles">Articles</a>
+        <a href="page.html?page=about" data-i18n="nav_about">About</a>
+        <a href="page.html?page=contact" data-i18n="nav_contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container narrow">
+    <article class="static-page">
+      <h1 id="page-title" class="article-title"></h1>
+      <p id="page-intro" class="lead"></p>
+      <div id="page-sections" class="prose"></div>
+
+      <section id="contact-section" class="contact-section" hidden>
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="field">
+            <label for="contact-name" data-i18n="contact_name">Name</label>
+            <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Your name" data-i18n-placeholder="contact_name_placeholder" required>
+            <p id="contact-name-error" class="field-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="contact-email" data-i18n="contact_email">Email</label>
+            <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" data-i18n-placeholder="contact_email_placeholder" required>
+            <p id="contact-email-error" class="field-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="contact-message" data-i18n="contact_message">Message</label>
+            <textarea id="contact-message" name="message" rows="6" placeholder="How can we help?" data-i18n-placeholder="contact_message_placeholder" required></textarea>
+            <p id="contact-message-error" class="field-error" hidden></p>
+          </div>
+          <button type="submit" class="btn btn-primary" data-i18n="contact_send">Send message</button>
+          <p id="contact-status" class="form-status" role="status"></p>
+          <p id="contact-direct" class="muted"></p>
+        </form>
+      </section>
+    </article>
+
+    <aside class="ad-slot" aria-label="Advertisement" data-i18n-aria-label="ad_label">
+      <p class="ad-label" data-i18n="ad_label">Advertisement</p>
+      <div class="ad-box" data-ad-place="page-bottom"></div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p data-i18n="footer_disclaimer">Educational content only. Not insurance or financial advice.</p>
+      <nav class="footer-links" aria-label="Footer navigation" data-i18n-aria-label="footer_nav_label">
+        <a href="page.html?page=about" data-i18n="nav_about">About</a>
+        <a href="page.html?page=contact" data-i18n="nav_contact">Contact</a>
+        <a href="page.html?page=privacy" data-i18n="nav_privacy">Privacy Policy</a>
+        <a href="page.html?page=terms" data-i18n="nav_terms">Terms of Use</a>
+        <a href="page.html?page=disclaimer" data-i18n="nav_disclaimer">Disclaimer</a>
+      </nav>
+      <p class="copyright" data-copyright>© Insurance Tutor. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
