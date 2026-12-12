@@ -1,345 +1,283 @@
-import { GUIDES } from './guides.js';
-import { initPolicies } from './policies.js';
-import { initCalculator } from './calculator.js';
-import { initNeedsCalc } from './needs-calc.js';
+import SITE from './content/site.js';
+import part1 from './content/articles-01.js';
+import part2 from './content/articles-02.js';
+import part3 from './content/articles-03.js';
+import part4 from './content/articles-04.js';
+import part5 from './content/articles-05.js';
+import part6 from './content/articles-06.js';
 
-const t = (key, values) => window.miniappI18n?.t(key, values) ?? key;
+const ARTICLES = [...part1, ...part2, ...part3, ...part4, ...part5, ...part6];
+const FEATURED_ARTICLE = ARTICLES.find((article) => article.featured) ?? ARTICLES[0];
+const CATEGORY_KEYS = { insurance: 'cat_insurance', finance: 'cat_finance' };
+const TOPIC_KEYS = {
+  budgeting: 'category_budgeting',
+  saving: 'category_saving',
+  investing: 'category_investing',
+  credit: 'category_credit',
+  insurance: 'category_insurance',
+  retirement: 'category_retirement',
+};
+const ARTICLE_TOPICS = {
+  'insurance-underwriting-red-flags': ['insurance'],
+  'how-to-read-insurance-declarations-page': ['insurance'],
+  'actual-cash-value-vs-replacement-cost': ['insurance'],
+  'insurance-subrogation-explained': ['insurance'],
+  'coordination-of-benefits-insurance': ['insurance'],
+  'insurance-coverage-gap-audit': ['insurance'],
+  'life-insurance-beneficiary-mistakes': ['insurance'],
+  'vacant-home-insurance-clause': ['insurance'],
+  'proof-of-loss-insurance-claim': ['insurance'],
+  'insurance-loss-runs-explained': ['insurance'],
+  'what-reinsurance-means': ['insurance'],
+  'insurance-binder-vs-policy': ['insurance'],
+  'coinsurance-clause-property-insurance': ['insurance'],
+  'reservation-of-rights-letter': ['insurance'],
+  'claims-made-vs-occurrence-cover': ['insurance'],
+  'cash-flow-calendar-irregular-income': ['budgeting'],
+  'freelancer-tax-reserve-system': ['saving', 'budgeting'],
+  'net-worth-vs-cash-flow': ['saving', 'investing'],
+  'personal-finance-account-architecture': ['budgeting', 'saving'],
+  'lifestyle-creep-after-income-rise': ['budgeting', 'saving'],
+  'credit-utilization-statement-date': ['credit'],
+  'buy-now-pay-later-true-cost': ['credit'],
+  'debt-to-income-ratio-explained': ['credit', 'budgeting'],
+  'bank-fee-audit': ['saving', 'budgeting'],
+  'money-market-fund-vs-savings-account': ['saving', 'investing'],
+  'sequence-of-returns-risk': ['investing', 'retirement'],
+  'inflation-proof-personal-budget': ['budgeting', 'retirement'],
+  'cost-of-choosing-high-insurance-deductible': ['saving', 'insurance'],
+  'managing-a-financial-windfall': ['saving', 'investing', 'retirement'],
+  'money-review-after-income-change': ['budgeting', 'saving'],
+};
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const ADSENSE_CLIENT_PATTERN = /^ca-pub-\d+$/;
+const state = { filter: 'all', query: '' };
+let catalog = {};
 
-const els = {};
-const state = { activeGuide: null };
+const STATIC_PAGES = {
+  about: { title: 'about_title', intro: 'about_intro', sections: ['about_what', 'about_how', 'about_disclaimer', 'about_ads'] },
+  privacy: { title: 'privacy_title', intro: 'privacy_intro', sections: ['privacy_collect', 'privacy_storage', 'privacy_ads', 'privacy_rights', 'privacy_changes'] },
+  terms: { title: 'terms_title', intro: 'terms_intro', sections: ['terms_use', 'terms_info', 'terms_accuracy', 'terms_links', 'terms_liability', 'terms_changes'] },
+  disclaimer: { title: 'disclaimer_title', intro: 'disclaimer_intro', sections: ['disclaimer_not_advice', 'disclaimer_policy', 'disclaimer_figures', 'disclaimer_claims'] },
+  contact: { title: 'contact_title', intro: 'contact_intro', sections: [], form: true },
+};
 
-function collectElements() {
-  [
-    'nav-policies', 'nav-calculator', 'nav-guides', 'nav-tools', 'nav-about',
-    'tab-policies', 'tab-calculator', 'tab-guides', 'tab-guide-detail',
-    'tab-tools', 'tab-about', 'tab-privacy', 'tab-terms', 'tab-contact',
-    'heroTrackButton', 'heroGuidesButton',
-    'heroStatPolicies', 'heroStatPremium', 'heroStatGuides',
-    'policiesAddButton', 'policiesForm', 'policiesFormTitle',
-    'policiesName', 'policiesType', 'policiesProvider', 'policiesPremium',
-    'policiesDeductible', 'policiesCoverage', 'policiesRenewal', 'policiesNotes',
-    'policiesError', 'policiesSaveButton', 'policiesCancelButton',
-    'policiesStatus', 'policiesList', 'policiesEmpty',
-    'policiesTotalPremium', 'policiesTotalCoverage', 'policiesCount', 'policiesUpcoming',
-    'policiesExportJson', 'policiesExportCsv', 'policiesImportButton', 'policiesImportInput',
-    'calcForm', 'calcPremium', 'calcDeductible', 'calcAnnualUsage', 'calcCoinsurance',
-    'calcAnnualPremium', 'calcOutOfPocket', 'calcTotalCost', 'calcCoverageShare', 'calcCompareGrid',
-    'needsIncome', 'needsYears', 'needsDebts', 'needsDependents', 'needsExisting',
-    'needsIncomeReplacement', 'needsDependentCost', 'needsRecommended', 'needsGap', 'needsStatus',
-    'renewalList', 'renewalEmpty',
-    'guidesGrid', 'guidesEmpty', 'guidesSearchInput', 'guideDetailTitle', 'guideMeta', 'guideBody', 'guideStats', 'guideBackButton', 'breadcrumbGuides', 'breadcrumbCurrent',
-    'contactForm', 'contactName', 'contactEmail', 'contactMessage', 'contactError', 'contactStatus',
-    'footerAboutButton', 'footerContactButton', 'footerPrivacyButton', 'footerTermsButton',
-    'menuToggle', 'sidebar', 'sidebarOverlay'
-  ].forEach((id) => { els[id] = document.getElementById(id); });
+function interpolate(text, values = {}) {
+  return String(text).replace(/\{(\w+)\}/g, (match, key) => Object.hasOwn(values, key) ? String(values[key]) : match);
 }
 
-function closeSidebar() {
-  if (!els.sidebar) return;
-  els.sidebar.classList.remove('is-open');
-  if (els.sidebarOverlay) els.sidebarOverlay.hidden = true;
-  if (els.menuToggle) {
-    els.menuToggle.setAttribute('aria-expanded', 'false');
+function t(key, values) {
+  if (window.miniappI18n?.t) return window.miniappI18n.t(key, values) ?? key;
+  return interpolate(catalog[key] ?? key, values);
+}
+
+async function loadCatalog() {
+  if (window.miniappI18n) return;
+  try {
+    const response = await fetch('locales/en.json', { cache: 'no-cache' });
+    if (response.ok) catalog = await response.json();
+  } catch (error) {
+    console.warn('Could not load the text catalog.', error);
   }
 }
 
-function openSidebar() {
-  if (!els.sidebar) return;
-  els.sidebar.classList.add('is-open');
-  if (els.sidebarOverlay) els.sidebarOverlay.hidden = false;
-  if (els.menuToggle) {
-    els.menuToggle.setAttribute('aria-expanded', 'true');
-  }
+const byId = (id) => document.getElementById(id);
+const setText = (id, value) => { const el = byId(id); if (el) el.textContent = value; };
+const setHidden = (id, hidden) => { const el = byId(id); if (el) el.hidden = hidden; };
+
+function setMetaDescription(text) { document.querySelector('meta[name="description"]')?.setAttribute('content', text); }
+function formatDate(iso) {
+  const date = new Date(`${iso}T00:00:00`);
+  return Number.isNaN(date.getTime()) ? iso : date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
 }
+function articleUrl(slug) { return `article.html?slug=${encodeURIComponent(slug)}`; }
+function articleTopics(article) { return ARTICLE_TOPICS[article.slug] ?? [article.category]; }
 
-function toggleSidebar() {
-  if (!els.sidebar) return;
-  if (els.sidebar.classList.contains('is-open')) closeSidebar();
-  else openSidebar();
-}
-
-function setTab(name) {
-  const isPolicies = name === 'policies';
-  const isCalculator = name === 'calculator';
-  const isGuides = name === 'guides';
-  const isGuideDetail = name === 'guide-detail';
-  const isAbout = name === 'about';
-  const isPrivacy = name === 'privacy';
-  const isTerms = name === 'terms';
-  const isContact = name === 'contact';
-  const isTools = name === 'tools';
-
-  els['tab-policies'].hidden = !isPolicies;
-  els['tab-calculator'].hidden = !isCalculator;
-  els['tab-guides'].hidden = !isGuides;
-  els['tab-guide-detail'].hidden = !isGuideDetail;
-  els['tab-tools'].hidden = !isTools;
-  els['tab-about'].hidden = !isAbout;
-  els['tab-privacy'].hidden = !isPrivacy;
-  els['tab-terms'].hidden = !isTerms;
-  els['tab-contact'].hidden = !isContact;
-
-  const active = isGuideDetail ? 'guides' : (isAbout || isContact || isPrivacy || isTerms ? 'about' : name);
-  els['nav-policies'].classList.toggle('is-active', active === 'policies');
-  els['nav-calculator'].classList.toggle('is-active', active === 'calculator');
-  els['nav-guides'].classList.toggle('is-active', active === 'guides');
-  els['nav-tools'].classList.toggle('is-active', active === 'tools');
-  els['nav-about'].classList.toggle('is-active', active === 'about');
-  els['nav-policies'].setAttribute('aria-selected', String(active === 'policies'));
-  els['nav-calculator'].setAttribute('aria-selected', String(active === 'calculator'));
-  els['nav-guides'].setAttribute('aria-selected', String(active === 'guides'));
-  els['nav-tools'].setAttribute('aria-selected', String(active === 'tools'));
-  els['nav-about'].setAttribute('aria-selected', String(active === 'about'));
-  if (isTools) renderRenewalCalendar();
-  closeSidebar();
-}
-
-function renderGuides(filter = '') {
-  const grid = els['guidesGrid'];
-  const empty = els['guidesEmpty'];
-  grid.innerHTML = '';
-  const q = filter.trim().toLowerCase();
-  const filtered = q
-    ? GUIDES.filter((g) => (g.title + ' ' + g.summary).toLowerCase().includes(q))
-    : GUIDES;
-  for (const guide of filtered) {
-    const card = document.createElement('button');
-    card.type = 'button';
-    card.className = 'guide-card';
-    card.setAttribute('aria-label', t('guides.openAria', { title: guide.title }));
-
-    const icon = document.createElement('span');
-    icon.className = 'guide-icon';
-    icon.textContent = guide.icon;
-
-    const body = document.createElement('span');
-    body.className = 'guide-card-body';
-
-    const title = document.createElement('span');
-    title.className = 'guide-card-title';
-    title.textContent = guide.title;
-
-    const summary = document.createElement('span');
-    summary.className = 'guide-card-summary';
-    summary.textContent = guide.summary;
-
-    const meta = document.createElement('span');
-    meta.className = 'guide-card-meta';
-    meta.textContent = guide.readTime;
-
-    body.append(title, summary, meta);
-    card.append(icon, body);
-    card.addEventListener('click', () => openGuide(guide.id));
-    grid.appendChild(card);
-  }
-  if (empty) empty.hidden = filtered.length > 0;
-}
-
-function openGuide(id) {
-  const guide = GUIDES.find((g) => g.id === id);
-  if (!guide) return;
-  state.activeGuide = guide;
-
-  els['guideDetailTitle'].textContent = guide.title;
-  if (els['breadcrumbCurrent']) els['breadcrumbCurrent'].textContent = guide.title;
-  const ledeEl = document.getElementById('guideLede');
-  if (ledeEl) ledeEl.textContent = guide.lede || '';
-  const metaParts = [guide.readTime];
-  if (guide.published) metaParts.push(t('guides.published', { date: guide.published }));
-  if (guide.updated) metaParts.push(t('guides.updated', { date: guide.updated }));
-  els['guideMeta'].textContent = metaParts.join(' · ');
-
-  const statsEl = els['guideStats'];
-  if (statsEl) {
-    statsEl.innerHTML = '';
-    if (Array.isArray(guide.stats) && guide.stats.length) {
-      for (const s of guide.stats) {
-        const cell = document.createElement('div');
-        cell.className = 'guide-stat-cell';
-        const label = document.createElement('span');
-        label.className = 'guide-stat-label';
-        label.textContent = s.label;
-        const value = document.createElement('span');
-        value.className = 'guide-stat-value';
-        value.textContent = s.value;
-        cell.append(label, value);
-        statsEl.appendChild(cell);
-      }
-      statsEl.hidden = false;
-    } else {
-      statsEl.hidden = true;
+// Prevent accidental rapid double-activation of this app's own controls.
+// AdSense elements are intentionally excluded; Google owns ad-click handling.
+function installClickGuard() {
+  document.addEventListener('click', (event) => {
+    const control = event.target.closest('button, .btn, .site-nav a, .card h3 a, .card-cta');
+    if (!control || control.matches('[data-ad-place]')) return;
+    if (control.dataset.guardLock === 'true') {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      return;
     }
-  }
+    control.dataset.guardLock = 'true';
+    window.setTimeout(() => { delete control.dataset.guardLock; }, 650);
+  }, true);
+}
 
-  const body = els['guideBody'];
-  body.innerHTML = '';
-  if (guide.sourceUrl) {
-    const source = document.createElement('p');
-    source.className = 'guide-source';
-    const sourceLabel = document.createElement('span');
-    sourceLabel.textContent = t('guides.sourceLabel') + ' ';
-    const sourceLink = document.createElement('a');
-    sourceLink.href = guide.sourceUrl;
-    sourceLink.target = '_blank';
-    sourceLink.rel = 'noopener noreferrer';
-    sourceLink.textContent = guide.source;
-    source.append(sourceLabel, sourceLink);
-    body.appendChild(source);
+async function loadTheme() {
+  try {
+    const saved = await window.miniappsAI?.storage?.getItem('theme');
+    if (saved === 'dark') document.body.classList.add('dark-mode');
+  } catch (error) {
+    console.warn('Theme preference could not be loaded.', error);
   }
-  for (const section of guide.sections) {
-    const h2 = document.createElement('h2');
-    h2.textContent = section.heading;
-    const p = document.createElement('p');
-    p.textContent = section.body;
-    body.append(h2, p);
-  }
-  if (Array.isArray(guide.faq) && guide.faq.length) {
-    const faqHeading = document.createElement('h2');
-    faqHeading.textContent = t('guides.faqHeading');
-    body.appendChild(faqHeading);
-    for (const item of guide.faq) {
-      const faqItem = document.createElement('div');
-      faqItem.className = 'guide-faq-item';
-      const q = document.createElement('p');
-      q.className = 'guide-faq-q';
-      q.textContent = item.q;
-      const a = document.createElement('p');
-      a.className = 'guide-faq-a';
-      a.textContent = item.a;
-      faqItem.append(q, a);
-      body.appendChild(faqItem);
+}
+
+function initTheme() {
+  byId('theme-toggle')?.addEventListener('click', async () => {
+    const dark = document.body.classList.toggle('dark-mode');
+    try { await window.miniappsAI?.storage?.setItem('theme', dark ? 'dark' : 'light'); } catch (error) { console.warn('Theme preference could not be saved.', error); }
+  });
+  document.querySelector('[data-theme-toggle]')?.addEventListener('click', async () => {
+    const dark = document.body.classList.toggle('dark-mode');
+    try { await window.miniappsAI?.storage?.setItem('theme', dark ? 'dark' : 'light'); } catch (error) { console.warn('Theme preference could not be saved.', error); }
+  });
+}
+
+function renderBody(container, body) {
+  if (!container) return;
+  const blocks = String(body).split(/\n\s*\n/).map((block) => block.trim()).filter(Boolean);
+  container.replaceChildren(...blocks.map((block) => {
+    const lines = block.split('\n').map((line) => line.trim());
+    if (lines[0].startsWith('## ')) { const heading = document.createElement('h2'); heading.textContent = lines[0].slice(3); return heading; }
+    if (lines.every((line) => line.startsWith('- '))) {
+      const list = document.createElement('ul');
+      lines.forEach((line) => { const item = document.createElement('li'); item.textContent = line.slice(2); list.append(item); });
+      return list;
     }
-  }
-
-  setTab('guide-detail');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+    const paragraph = document.createElement('p'); paragraph.textContent = lines.join(' '); return paragraph;
+  }));
 }
 
-let policiesModule = null;
-
-function renderRenewalCalendar() {
-  const list = els['renewalList'];
-  const empty = els['renewalEmpty'];
-  if (!list) return;
-  const policies = policiesModule?.getPolicies?.() || [];
-  const now = new Date();
-  now.setHours(0, 0, 0, 0);
-  const upcoming = policies
-    .filter((p) => p.renewalDate)
-    .map((p) => {
-      const d = new Date(p.renewalDate + 'T00:00:00');
-      const days = Math.round((d - now) / (1000 * 60 * 60 * 24));
-      return { ...p, days };
-    })
-    .filter((p) => p.days !== null && p.days >= 0 && p.days <= 90)
-    .sort((a, b) => a.days - b.days);
-
-  list.innerHTML = '';
-  if (!upcoming.length) {
-    if (empty) empty.hidden = false;
-    return;
-  }
-  if (empty) empty.hidden = true;
-
-  for (const p of upcoming) {
-    const li = document.createElement('li');
-    li.className = 'renewal-item';
-    const dot = document.createElement('span');
-    dot.className = 'renewal-dot';
-    dot.classList.add(p.days <= 30 ? 'warning' : 'ok');
-    const body = document.createElement('div');
-    body.className = 'renewal-body';
-    const name = document.createElement('p');
-    name.className = 'renewal-name';
-    name.textContent = p.name || '—';
-    const meta = document.createElement('p');
-    meta.className = 'renewal-meta';
-    meta.textContent = `${p.provider || '—'} · ${p.renewalDate}`;
-    body.append(name, meta);
-    const days = document.createElement('span');
-    days.className = 'renewal-days';
-    days.textContent = t('tools.daysLeft', { days: p.days });
-    li.append(dot, body, days);
-    list.appendChild(li);
-  }
+function buildCard(article, { featured = false } = {}) {
+  const card = document.createElement('article');
+  card.className = featured ? 'card card--featured' : 'card';
+  const kicker = document.createElement('p'); kicker.className = 'kicker';
+  const primaryTopic = articleTopics(article)[0];
+  kicker.textContent = t(TOPIC_KEYS[primaryTopic] ?? CATEGORY_KEYS[article.category] ?? CATEGORY_KEYS.finance);
+  const heading = document.createElement('h3');
+  const link = document.createElement('a'); link.href = articleUrl(article.slug); link.textContent = article.title; heading.append(link);
+  const summary = document.createElement('p'); summary.className = 'card-summary'; summary.textContent = article.summary;
+  const meta = document.createElement('p'); meta.className = 'card-meta';
+  const readTime = document.createElement('span'); readTime.textContent = t('read_time', { minutes: article.minutes });
+  const updated = document.createElement('span'); updated.textContent = t('card_updated', { date: formatDate(article.updated) });
+  meta.append(readTime, updated); card.append(kicker, heading, summary, meta); return card;
 }
 
-function wireEvents() {
-  els.menuToggle?.addEventListener('click', toggleSidebar);
-  els.sidebarOverlay?.addEventListener('click', closeSidebar);
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSidebar(); });
+function renderFeatured() {
+  if (!FEATURED_ARTICLE) return;
+  setText('featured-title', FEATURED_ARTICLE.title);
+  setText('featured-summary', FEATURED_ARTICLE.summary);
+  setText('featured-meta', t('featured_meta', { minutes: FEATURED_ARTICLE.minutes, date: formatDate(FEATURED_ARTICLE.updated) }));
+  byId('featured-link')?.setAttribute('href', articleUrl(FEATURED_ARTICLE.slug));
+}
 
-  els['nav-policies'].addEventListener('click', () => setTab('policies'));
-  els['nav-calculator'].addEventListener('click', () => setTab('calculator'));
-  els['nav-guides'].addEventListener('click', () => setTab('guides'));
-  els['nav-tools'].addEventListener('click', () => setTab('tools'));
-  els['nav-about'].addEventListener('click', () => setTab('about'));
+function setFilter(filter) {
+  state.filter = filter || 'all';
+  renderArticleList();
+  byId('articles')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
 
-  els['guideBackButton'].addEventListener('click', () => setTab('guides'));
-  if (els['breadcrumbGuides']) els['breadcrumbGuides'].addEventListener('click', () => setTab('guides'));
-  if (els['guidesSearchInput']) {
-    els['guidesSearchInput'].addEventListener('input', (e) => renderGuides(e.target.value));
-  }
-  els['footerAboutButton'].addEventListener('click', () => setTab('about'));
-  els['footerContactButton'].addEventListener('click', () => setTab('contact'));
-  els['footerPrivacyButton'].addEventListener('click', () => setTab('privacy'));
-  els['footerTermsButton'].addEventListener('click', () => setTab('terms'));
+function initHome() {
+  renderFeatured();
+  document.querySelectorAll('.chip').forEach((chip) => chip.addEventListener('click', () => setFilter(chip.dataset.filter)));
+  document.querySelectorAll('[data-category-filter]').forEach((tile) => tile.addEventListener('click', () => setFilter(tile.dataset.categoryFilter)));
+  document.querySelectorAll('[data-filter-link]').forEach((link) => link.addEventListener('click', () => { state.filter = link.dataset.filterLink; }));
+  byId('search-input')?.addEventListener('input', (event) => { state.query = event.target.value; renderArticleList(); });
+  byId('sidebar-search')?.addEventListener('input', (event) => { state.query = event.target.value; const main = byId('search-input'); if (main) main.value = state.query; renderArticleList(); });
+  byId('sidebar-search')?.addEventListener('keydown', (event) => { if (event.key === 'Enter') byId('articles')?.scrollIntoView({ behavior: 'smooth' }); });
+  document.querySelector('[data-sidebar-search]')?.addEventListener('click', () => byId('articles')?.scrollIntoView({ behavior: 'smooth' }));
+  document.querySelector('[data-focus-search]')?.addEventListener('click', () => { byId('search-input')?.focus(); byId('articles')?.scrollIntoView({ behavior: 'smooth' }); });
+  initNewsletter();
+  renderArticleList();
+}
 
-  els['heroTrackButton'].addEventListener('click', () => setTab('policies'));
-  els['heroGuidesButton'].addEventListener('click', () => setTab('guides'));
+function renderArticleList() {
+  const query = state.query.trim().toLowerCase();
+  const matches = ARTICLES.filter((article) => {
+    if (state.filter !== 'all' && article.category !== state.filter && !articleTopics(article).includes(state.filter)) return false;
+    if (!query) return true;
+    return article.title.toLowerCase().includes(query) || article.summary.toLowerCase().includes(query);
+  });
+  const showFeatured = state.filter === 'all' && !query && Boolean(FEATURED_ARTICLE);
+  const listed = showFeatured ? matches.filter((article) => article !== FEATURED_ARTICLE) : matches;
+  byId('article-grid')?.replaceChildren(...listed.map((article) => buildCard(article)));
+  setText('results-count', t('results_count', { count: matches.length }));
+  setHidden('empty-state', matches.length > 0);
+  setHidden('featured', !showFeatured);
+  document.querySelectorAll('.chip').forEach((chip) => chip.setAttribute('aria-pressed', String(chip.dataset.filter === state.filter)));
+}
 
-  els['contactForm'].addEventListener('submit', (event) => {
+function initNewsletter() {
+  byId('newsletter-form')?.addEventListener('submit', (event) => {
     event.preventDefault();
-    const name = els['contactName'].value.trim();
-    const email = els['contactEmail'].value.trim();
-    const message = els['contactMessage'].value.trim();
-    els['contactError'].hidden = true;
-    els['contactStatus'].hidden = true;
-    if (!name) { els['contactError'].textContent = t('contact.errorName'); els['contactError'].hidden = false; return; }
-    if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { els['contactError'].textContent = t('contact.errorEmail'); els['contactError'].hidden = false; return; }
-    if (!message) { els['contactError'].textContent = t('contact.errorMessage'); els['contactError'].hidden = false; return; }
-    const mailto = `mailto:insurancehub@gmail.com?subject=${encodeURIComponent(`[InsuranceHub] ${name}`)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`)}`;
-    window.location.href = mailto;
-    els['contactStatus'].textContent = t('contact.success');
-    els['contactStatus'].hidden = false;
-    els['contactForm'].reset();
-    window.clearTimeout(els['contactStatus']._timer);
-    els['contactStatus']._timer = window.setTimeout(() => { els['contactStatus'].hidden = true; }, 5000);
+    const input = byId('newsletter-email');
+    const status = byId('newsletter-status');
+    if (!input || !status) return;
+    if (!EMAIL_PATTERN.test(input.value.trim())) { status.textContent = t('newsletter_error'); input.focus(); return; }
+    status.textContent = t('newsletter_success');
+    input.value = '';
   });
 }
 
-function revealAdSlot() {
-  const slot = document.getElementById('adSlot');
-  if (!slot) return;
-  const ins = slot.querySelector('ins.adsbygoogle');
-  if (!ins) return;
-  const observer = new MutationObserver(() => {
-    if (ins.getAttribute('data-ad-status') === 'filled' || ins.offsetHeight > 0) {
-      slot.hidden = false;
-      observer.disconnect();
-    }
+function initArticle() {
+  const slug = new URLSearchParams(window.location.search).get('slug');
+  const index = ARTICLES.findIndex((article) => article.slug === slug);
+  if (index === -1) { setHidden('article-view', true); setHidden('article-missing', false); document.title = `${t('article_not_found_title')} | ${t('brand')}`; return; }
+  const article = ARTICLES[index];
+  const categoryLabel = t(CATEGORY_KEYS[article.category] ?? CATEGORY_KEYS.finance);
+  document.title = `${article.title} | ${t('brand')}`;
+  setMetaDescription(article.summary); setText('crumb-category', categoryLabel); setText('article-category', categoryLabel); setText('article-title', article.title); setText('article-read-time', t('read_time', { minutes: article.minutes })); setText('article-updated', t('article_updated', { date: formatDate(article.updated) })); setText('article-summary', article.summary); renderBody(byId('article-body'), article.body); renderPager(index); renderRelated(article);
+}
+
+function renderPager(index) {
+  const previous = ARTICLES[index - 1]; const next = ARTICLES[index + 1]; const prevLink = byId('prev-link'); const nextLink = byId('next-link');
+  if (prevLink) { prevLink.hidden = !previous; if (previous) { prevLink.href = articleUrl(previous.slug); setText('prev-title', previous.title); } }
+  if (nextLink) { nextLink.hidden = !next; if (next) { nextLink.href = articleUrl(next.slug); setText('next-title', next.title); } }
+}
+function renderRelated(article) {
+  const related = ARTICLES.filter((item) => item.slug !== article.slug && item.category === article.category).slice(0, 3);
+  byId('related-grid')?.replaceChildren(...related.map((item) => buildCard(item))); setHidden('related-section', related.length === 0);
+}
+
+function initStaticPage() {
+  const requested = new URLSearchParams(window.location.search).get('page'); const key = requested && Object.hasOwn(STATIC_PAGES, requested) ? requested : 'about'; const config = STATIC_PAGES[key]; const title = t(config.title);
+  document.title = `${title} | ${t('brand')}`; setText('page-title', title); setText('page-intro', t(config.intro));
+  const sections = byId('page-sections');
+  if (sections) sections.replaceChildren(...config.sections.flatMap((prefix) => { const heading = document.createElement('h2'); heading.textContent = t(`${prefix}_heading`); const body = document.createElement('p'); body.textContent = t(`${prefix}_body`); return [heading, body]; }));
+  if (config.form) { setHidden('contact-section', false); initContactForm(); }
+}
+
+function showFieldError(field, message) { const errorEl = byId(field.errorId); if (errorEl) { errorEl.textContent = message || ''; errorEl.hidden = !message; } field.input.setAttribute('aria-invalid', String(Boolean(message))); }
+function initContactForm() {
+  const form = byId('contact-form'); if (!form) return;
+  setText('contact-direct', t('contact_direct', { email: SITE.contactEmail }));
+  const fields = {
+    name: { input: byId('contact-name'), errorId: 'contact-name-error', errorKey: 'contact_error_name', isValid: (value) => value.length > 0 },
+    email: { input: byId('contact-email'), errorId: 'contact-email-error', errorKey: 'contact_error_email', isValid: (value) => EMAIL_PATTERN.test(value) },
+    message: { input: byId('contact-message'), errorId: 'contact-message-error', errorKey: 'contact_error_message', isValid: (value) => value.length > 0 },
+  };
+  form.addEventListener('submit', (event) => {
+    event.preventDefault(); const values = {}; let firstInvalid = null;
+    Object.entries(fields).forEach(([name, field]) => { if (!field.input) return; const value = field.input.value.trim(); const valid = field.isValid(value); values[name] = value; showFieldError(field, valid ? '' : t(field.errorKey)); if (!valid && !firstInvalid) firstInvalid = field.input; });
+    setText('contact-status', ''); if (firstInvalid) { firstInvalid.focus(); return; }
+    const subject = t('contact_subject'); const body = `${values.message}\n\n${values.name}\n${values.email}`; const mailto = `mailto:${SITE.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setText('contact-status', t('contact_success')); window.location.href = mailto;
   });
-  observer.observe(ins, { attributes: true, childList: true, subtree: true });
-  window.setTimeout(() => {
-    if (!slot.hidden) return;
-    if (!ins.getAttribute('data-ad-status')) slot.hidden = true;
-  }, 3000);
 }
 
-async function init() {
-  collectElements();
-  wireEvents();
-  renderGuides();
-  if (els['heroStatGuides']) els['heroStatGuides'].textContent = String(GUIDES.length);
-  window.GUIDES_COUNT = GUIDES.length;
-  const policies = initPolicies(els);
-  policiesModule = policies;
-  await policies.init();
-  const calculator = initCalculator(els);
-  await calculator.init();
-  const needs = initNeedsCalc(els);
-  await needs.init();
-  revealAdSlot();
+function renderAds() {
+  if (!ADSENSE_CLIENT_PATTERN.test(SITE.adsenseClient)) return;
+  document.querySelectorAll('[data-ad-place]').forEach((box) => {
+    const slotId = SITE.adSlots?.[box.dataset.adPlace]; if (!slotId) return;
+    const unit = document.createElement('ins'); unit.className = 'adsbygoogle'; unit.style.display = 'block'; unit.dataset.adClient = SITE.adsenseClient; unit.dataset.adSlot = slotId; unit.dataset.adFormat = 'auto'; unit.dataset.fullWidthResponsive = 'true'; box.append(unit);
+    try { window.adsbygoogle = window.adsbygoogle || []; window.adsbygoogle.push({}); } catch (error) { console.warn('AdSense could not load this ad slot.', error); }
+  });
 }
 
-init();
+async function boot() {
+  await loadCatalog();
+  await loadTheme();
+  initTheme();
+  installClickGuard();
+  document.querySelectorAll('[data-copyright]').forEach((el) => { el.textContent = t('footer_copyright', { year: new Date().getFullYear() }); });
+  renderAds();
+  switch (document.body.dataset.page) { case 'home': initHome(); break; case 'article': initArticle(); break; case 'static': initStaticPage(); break; default: break; }
+}
+
+boot().catch((error) => console.error('The page could not start.', error));
