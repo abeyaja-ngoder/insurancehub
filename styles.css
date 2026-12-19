@@ -183,3 +183,17 @@ h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; color: var(--ink);
   .sidebar { display: flex; }
   .pager { grid-template-columns: 1fr; }
 }
+
+/* --- additions for static pages --- */
+.home-intro { padding: var(--space-2) 0 var(--space-5); }
+.home-intro h1 { margin: var(--space-2) 0 var(--space-3); font-size: clamp(1.7rem, 3.6vw, 2.4rem); }
+.home-intro p:last-child { margin: 0; color: var(--muted); max-width: 62ch; }
+.featured-title { margin: 0 0 var(--space-4); font-size: clamp(1.5rem, 3vw, 2rem); }
+.side-list { margin: 0; padding-left: 1.1rem; }
+.side-list li { margin-bottom: var(--space-2); }
+.prose ol { margin: 0 0 var(--space-4); padding-left: 1.4rem; }
+.prose table { width: 100%; border-collapse: collapse; margin: 0 0 var(--space-4); font-size: 0.95rem; display: block; overflow-x: auto; }
+.prose th, .prose td { border: 1px solid var(--line); padding: var(--space-2) var(--space-3); text-align: left; }
+.prose th { background: var(--surface-soft); }
+.prose h2:first-child { margin-top: 0; }
+.footer-links a { margin-right: var(--space-3); }
