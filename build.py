@@ -4,7 +4,7 @@ Usage:  pip install markdown   then   python3 build.py
 Edit articles in content/articles/*.md and re-run. Commit the generated HTML."""
 import glob, html, json, math, os, re, markdown, datetime
 
-DOMAIN = "https://insurancetutor.cfd"
+DOMAIN = "https://www.insurancetutor.cfd"   # must match the primary domain set in Vercel > Domains
 BRAND = "Insurance Tutor"
 EMAIL = "hello@insurancetutor.cfd"          # <- must be a REAL mailbox
 ADSENSE = "ca-pub-4730355085520988"
@@ -262,8 +262,7 @@ urls = [("/",1.0,today),("/about",0.5,today),("/contact",0.4,today),("/privacy-p
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{DOMAIN}{u}</loc><lastmod>{d}</lastmod><priority>{p}</priority></url>\n" for u,p,d in urls) + "</urlset>\n")
 write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n")
 old_slugs = [a["slug"] for a in arts]
-redirects = [{"source":"/(.*)","has":[{"type":"host","value":"www.insurancetutor.cfd"}],"destination":DOMAIN+"/$1","permanent":True},
-             {"source":"/index.html","destination":"/","permanent":True}]
+redirects = [{"source":"/index.html","destination":"/","permanent":True}]  # www/non-www redirect is handled by Vercel > Domains, NOT here
 for s in old_slugs:
     redirects.append({"source":"/article.html","has":[{"type":"query","key":"slug","value":s}],"destination":f"/articles/{s}","permanent":True})
 for old,new in {"about":"about","contact":"contact","privacy":"privacy-policy","terms":"terms","disclaimer":"disclaimer"}.items():

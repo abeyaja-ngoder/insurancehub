@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://insurancetutor.cfd/sitemap.xml
+Sitemap: https://www.insurancetutor.cfd/sitemap.xml
