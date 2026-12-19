@@ -208,7 +208,7 @@ home = head(f"{BRAND}: Plain-English Insurance and Finance Guides", f"{n} practi
         <section class="side-card"><div class="side-title"><span></span><h2>Start here</h2></div>
           <ul class="side-list">
             <li><a href="/articles/how-to-read-insurance-declarations-page">How to read your declarations page</a></li>
-            <li><a href="/articles/insurance-coverage-gap-audit">Run an insurance coverage gap audit</a></li>
+            <li><a href="/articles/annual-insurance-review-checklist">The annual insurance review checklist</a></li>
             <li><a href="/articles/how-to-file-an-insurance-claim">How to file an insurance claim</a></li>
             <li><a href="/articles/how-to-build-an-emergency-fund">How to build an emergency fund</a></li>
           </ul></section>
@@ -265,6 +265,7 @@ old_slugs = [a["slug"] for a in arts]
 redirects = [{"source":"/index.html","destination":"/","permanent":True}]  # www/non-www redirect is handled by Vercel > Domains, NOT here
 for s in old_slugs:
     redirects.append({"source":"/article.html","has":[{"type":"query","key":"slug","value":s}],"destination":f"/articles/{s}","permanent":True})
+redirects.append({"source":"/article.html","destination":"/","permanent":False})
 for old,new in {"about":"about","contact":"contact","privacy":"privacy-policy","terms":"terms","disclaimer":"disclaimer"}.items():
     redirects.append({"source":"/page.html","has":[{"type":"query","key":"page","value":old}],"destination":f"/{new}","permanent":True})
 write("vercel.json", json.dumps({"cleanUrls":True,"trailingSlash":False,"redirects":redirects,

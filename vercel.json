@@ -13,10 +13,10 @@
         {
           "type": "query",
           "key": "slug",
-          "value": "what-reinsurance-means"
+          "value": "why-insurance-claims-get-denied"
         }
       ],
-      "destination": "/articles/what-reinsurance-means",
+      "destination": "/articles/why-insurance-claims-get-denied",
       "permanent": true
     },
     {
@@ -25,406 +25,10 @@
         {
           "type": "query",
           "key": "slug",
-          "value": "vacant-home-insurance-clause"
+          "value": "what-renters-insurance-covers"
         }
       ],
-      "destination": "/articles/vacant-home-insurance-clause",
-      "permanent": true
-    },
-    {
-      "source": "/article.html",
-      "has": [
-        {
-          "type": "query",
-          "key": "slug",
-          "value": "sequence-of-returns-risk"
-        }
-      ],
-      "destination": "/articles/sequence-of-returns-risk",
-      "permanent": true
-    },
-    {
-      "source": "/article.html",
-      "has": [
-        {
-          "type": "query",
-          "key": "slug",
-          "value": "reservation-of-rights-letter"
-        }
-      ],
-      "destination": "/articles/reservation-of-rights-letter",
-      "permanent": true
-    },
-    {
-      "source": "/article.html",
-      "has": [
-        {
-          "type": "query",
-          "key": "slug",
-          "value": "proof-of-loss-insurance-claim"
-        }
-      ],
-      "destination": "/articles/proof-of-loss-insurance-claim",
-      "permanent": true
-    },
-    {
-      "source": "/article.html",
-      "has": [
-        {
-          "type": "query",
-          "key": "slug",
-          "value": "personal-finance-account-architecture"
-        }
-      ],
-      "destination": "/articles/personal-finance-account-architecture",
-      "permanent": true
-    },
-    {
-      "source": "/article.html",
-      "has": [
-        {
-          "type": "query",
-          "key": "slug",
-          "value": "net-worth-vs-cash-flow"
-        }
-      ],
-      "destination": "/articles/net-worth-vs-cash-flow",
-      "permanent": true
-    },
-    {
-      "source": "/article.html",
-      "has": [
-        {
-          "type": "query",
-          "key": "slug",
-          "value": "money-review-after-income-change"
-        }
-      ],
-      "destination": "/articles/money-review-after-income-change",
-      "permanent": true
-    },
-    {
-      "source": "/article.html",
-      "has": [
-        {
-          "type": "query",
-          "key": "slug",
-          "value": "money-market-fund-vs-savings-account"
-        }
-      ],
-      "destination": "/articles/money-market-fund-vs-savings-account",
-      "permanent": true
-    },
-    {
-      "source": "/article.html",
-      "has": [
-        {
-          "type": "query",
-          "key": "slug",
-          "value": "managing-a-financial-windfall"
-        }
-      ],
-      "destination": "/articles/managing-a-financial-windfall",
-      "permanent": true
-    },
-    {
-      "source": "/article.html",
-      "has": [
-        {
-          "type": "query",
-          "key": "slug",
-          "value": "lifestyle-creep-after-income-rise"
-        }
-      ],
-      "destination": "/articles/lifestyle-creep-after-income-rise",
-      "permanent": true
-    },
-    {
-      "source": "/article.html",
-      "has": [
-        {
-          "type": "query",
-          "key": "slug",
-          "value": "life-insurance-beneficiary-mistakes"
-        }
-      ],
-      "destination": "/articles/life-insurance-beneficiary-mistakes",
-      "permanent": true
-    },
-    {
-      "source": "/article.html",
-      "has": [
-        {
-          "type": "query",
-          "key": "slug",
-          "value": "insurance-underwriting-red-flags"
-        }
-      ],
-      "destination": "/articles/insurance-underwriting-red-flags",
-      "permanent": true
-    },
-    {
-      "source": "/article.html",
-      "has": [
-        {
-          "type": "query",
-          "key": "slug",
-          "value": "insurance-subrogation-explained"
-        }
-      ],
-      "destination": "/articles/insurance-subrogation-explained",
-      "permanent": true
-    },
-    {
-      "source": "/article.html",
-      "has": [
-        {
-          "type": "query",
-          "key": "slug",
-          "value": "insurance-loss-runs-explained"
-        }
-      ],
-      "destination": "/articles/insurance-loss-runs-explained",
-      "permanent": true
-    },
-    {
-      "source": "/article.html",
-      "has": [
-        {
-          "type": "query",
-          "key": "slug",
-          "value": "insurance-coverage-gap-audit"
-        }
-      ],
-      "destination": "/articles/insurance-coverage-gap-audit",
-      "permanent": true
-    },
-    {
-      "source": "/article.html",
-      "has": [
-        {
-          "type": "query",
-          "key": "slug",
-          "value": "insurance-binder-vs-policy"
-        }
-      ],
-      "destination": "/articles/insurance-binder-vs-policy",
-      "permanent": true
-    },
-    {
-      "source": "/article.html",
-      "has": [
-        {
-          "type": "query",
-          "key": "slug",
-          "value": "inflation-proof-personal-budget"
-        }
-      ],
-      "destination": "/articles/inflation-proof-personal-budget",
-      "permanent": true
-    },
-    {
-      "source": "/article.html",
-      "has": [
-        {
-          "type": "query",
-          "key": "slug",
-          "value": "how-to-read-insurance-declarations-page"
-        }
-      ],
-      "destination": "/articles/how-to-read-insurance-declarations-page",
-      "permanent": true
-    },
-    {
-      "source": "/article.html",
-      "has": [
-        {
-          "type": "query",
-          "key": "slug",
-          "value": "freelancer-tax-reserve-system"
-        }
-      ],
-      "destination": "/articles/freelancer-tax-reserve-system",
-      "permanent": true
-    },
-    {
-      "source": "/article.html",
-      "has": [
-        {
-          "type": "query",
-          "key": "slug",
-          "value": "debt-to-income-ratio-explained"
-        }
-      ],
-      "destination": "/articles/debt-to-income-ratio-explained",
-      "permanent": true
-    },
-    {
-      "source": "/article.html",
-      "has": [
-        {
-          "type": "query",
-          "key": "slug",
-          "value": "credit-utilization-statement-date"
-        }
-      ],
-      "destination": "/articles/credit-utilization-statement-date",
-      "permanent": true
-    },
-    {
-      "source": "/article.html",
-      "has": [
-        {
-          "type": "query",
-          "key": "slug",
-          "value": "cost-of-choosing-high-insurance-deductible"
-        }
-      ],
-      "destination": "/articles/cost-of-choosing-high-insurance-deductible",
-      "permanent": true
-    },
-    {
-      "source": "/article.html",
-      "has": [
-        {
-          "type": "query",
-          "key": "slug",
-          "value": "coordination-of-benefits-insurance"
-        }
-      ],
-      "destination": "/articles/coordination-of-benefits-insurance",
-      "permanent": true
-    },
-    {
-      "source": "/article.html",
-      "has": [
-        {
-          "type": "query",
-          "key": "slug",
-          "value": "coinsurance-clause-property-insurance"
-        }
-      ],
-      "destination": "/articles/coinsurance-clause-property-insurance",
-      "permanent": true
-    },
-    {
-      "source": "/article.html",
-      "has": [
-        {
-          "type": "query",
-          "key": "slug",
-          "value": "claims-made-vs-occurrence-cover"
-        }
-      ],
-      "destination": "/articles/claims-made-vs-occurrence-cover",
-      "permanent": true
-    },
-    {
-      "source": "/article.html",
-      "has": [
-        {
-          "type": "query",
-          "key": "slug",
-          "value": "cash-flow-calendar-irregular-income"
-        }
-      ],
-      "destination": "/articles/cash-flow-calendar-irregular-income",
-      "permanent": true
-    },
-    {
-      "source": "/article.html",
-      "has": [
-        {
-          "type": "query",
-          "key": "slug",
-          "value": "buy-now-pay-later-true-cost"
-        }
-      ],
-      "destination": "/articles/buy-now-pay-later-true-cost",
-      "permanent": true
-    },
-    {
-      "source": "/article.html",
-      "has": [
-        {
-          "type": "query",
-          "key": "slug",
-          "value": "bank-fee-audit"
-        }
-      ],
-      "destination": "/articles/bank-fee-audit",
-      "permanent": true
-    },
-    {
-      "source": "/article.html",
-      "has": [
-        {
-          "type": "query",
-          "key": "slug",
-          "value": "actual-cash-value-vs-replacement-cost"
-        }
-      ],
-      "destination": "/articles/actual-cash-value-vs-replacement-cost",
-      "permanent": true
-    },
-    {
-      "source": "/article.html",
-      "has": [
-        {
-          "type": "query",
-          "key": "slug",
-          "value": "annual-insurance-review-checklist"
-        }
-      ],
-      "destination": "/articles/annual-insurance-review-checklist",
-      "permanent": true
-    },
-    {
-      "source": "/article.html",
-      "has": [
-        {
-          "type": "query",
-          "key": "slug",
-          "value": "insurance-policy-terms-glossary"
-        }
-      ],
-      "destination": "/articles/insurance-policy-terms-glossary",
-      "permanent": true
-    },
-    {
-      "source": "/article.html",
-      "has": [
-        {
-          "type": "query",
-          "key": "slug",
-          "value": "is-pet-insurance-worth-it"
-        }
-      ],
-      "destination": "/articles/is-pet-insurance-worth-it",
-      "permanent": true
-    },
-    {
-      "source": "/article.html",
-      "has": [
-        {
-          "type": "query",
-          "key": "slug",
-          "value": "do-you-need-travel-insurance"
-        }
-      ],
-      "destination": "/articles/do-you-need-travel-insurance",
-      "permanent": true
-    },
-    {
-      "source": "/article.html",
-      "has": [
-        {
-          "type": "query",
-          "key": "slug",
-          "value": "how-to-compare-insurance-quotes"
-        }
-      ],
-      "destination": "/articles/how-to-compare-insurance-quotes",
+      "destination": "/articles/what-renters-insurance-covers",
       "permanent": true
     },
     {
@@ -445,34 +49,118 @@
         {
           "type": "query",
           "key": "slug",
-          "value": "disability-insurance-explained"
-        }
-      ],
-      "destination": "/articles/disability-insurance-explained",
-      "permanent": true
-    },
-    {
-      "source": "/article.html",
-      "has": [
-        {
-          "type": "query",
-          "key": "slug",
-          "value": "credit-score-and-insurance-premiums"
-        }
-      ],
-      "destination": "/articles/credit-score-and-insurance-premiums",
-      "permanent": true
-    },
-    {
-      "source": "/article.html",
-      "has": [
-        {
-          "type": "query",
-          "key": "slug",
           "value": "the-50-30-20-budget-rule"
         }
       ],
       "destination": "/articles/the-50-30-20-budget-rule",
+      "permanent": true
+    },
+    {
+      "source": "/article.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "slug",
+          "value": "term-vs-whole-life-insurance"
+        }
+      ],
+      "destination": "/articles/term-vs-whole-life-insurance",
+      "permanent": true
+    },
+    {
+      "source": "/article.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "slug",
+          "value": "liability-collision-comprehensive"
+        }
+      ],
+      "destination": "/articles/liability-collision-comprehensive",
+      "permanent": true
+    },
+    {
+      "source": "/article.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "slug",
+          "value": "is-pet-insurance-worth-it"
+        }
+      ],
+      "destination": "/articles/is-pet-insurance-worth-it",
+      "permanent": true
+    },
+    {
+      "source": "/article.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "slug",
+          "value": "insurance-underwriting-red-flags"
+        }
+      ],
+      "destination": "/articles/insurance-underwriting-red-flags",
+      "permanent": true
+    },
+    {
+      "source": "/article.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "slug",
+          "value": "insurance-policy-terms-glossary"
+        }
+      ],
+      "destination": "/articles/insurance-policy-terms-glossary",
+      "permanent": true
+    },
+    {
+      "source": "/article.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "slug",
+          "value": "how-to-read-insurance-declarations-page"
+        }
+      ],
+      "destination": "/articles/how-to-read-insurance-declarations-page",
+      "permanent": true
+    },
+    {
+      "source": "/article.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "slug",
+          "value": "how-to-file-an-insurance-claim"
+        }
+      ],
+      "destination": "/articles/how-to-file-an-insurance-claim",
+      "permanent": true
+    },
+    {
+      "source": "/article.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "slug",
+          "value": "how-to-compare-insurance-quotes"
+        }
+      ],
+      "destination": "/articles/how-to-compare-insurance-quotes",
+      "permanent": true
+    },
+    {
+      "source": "/article.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "slug",
+          "value": "how-to-choose-a-health-insurance-plan"
+        }
+      ],
+      "destination": "/articles/how-to-choose-a-health-insurance-plan",
       "permanent": true
     },
     {
@@ -517,10 +205,10 @@
         {
           "type": "query",
           "key": "slug",
-          "value": "why-insurance-claims-get-denied"
+          "value": "do-you-need-travel-insurance"
         }
       ],
-      "destination": "/articles/why-insurance-claims-get-denied",
+      "destination": "/articles/do-you-need-travel-insurance",
       "permanent": true
     },
     {
@@ -529,10 +217,10 @@
         {
           "type": "query",
           "key": "slug",
-          "value": "how-to-file-an-insurance-claim"
+          "value": "disability-insurance-explained"
         }
       ],
-      "destination": "/articles/how-to-file-an-insurance-claim",
+      "destination": "/articles/disability-insurance-explained",
       "permanent": true
     },
     {
@@ -541,10 +229,10 @@
         {
           "type": "query",
           "key": "slug",
-          "value": "what-renters-insurance-covers"
+          "value": "credit-score-and-insurance-premiums"
         }
       ],
-      "destination": "/articles/what-renters-insurance-covers",
+      "destination": "/articles/credit-score-and-insurance-premiums",
       "permanent": true
     },
     {
@@ -553,10 +241,10 @@
         {
           "type": "query",
           "key": "slug",
-          "value": "liability-collision-comprehensive"
+          "value": "cost-of-choosing-high-insurance-deductible"
         }
       ],
-      "destination": "/articles/liability-collision-comprehensive",
+      "destination": "/articles/cost-of-choosing-high-insurance-deductible",
       "permanent": true
     },
     {
@@ -565,23 +253,16 @@
         {
           "type": "query",
           "key": "slug",
-          "value": "how-to-choose-a-health-insurance-plan"
+          "value": "annual-insurance-review-checklist"
         }
       ],
-      "destination": "/articles/how-to-choose-a-health-insurance-plan",
+      "destination": "/articles/annual-insurance-review-checklist",
       "permanent": true
     },
     {
       "source": "/article.html",
-      "has": [
-        {
-          "type": "query",
-          "key": "slug",
-          "value": "term-vs-whole-life-insurance"
-        }
-      ],
-      "destination": "/articles/term-vs-whole-life-insurance",
-      "permanent": true
+      "destination": "/",
+      "permanent": false
     },
     {
       "source": "/page.html",
